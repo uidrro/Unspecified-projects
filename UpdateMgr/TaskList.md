@@ -1,10 +1,86 @@
 # UpdateMgr
+## PR.PS-02 - Software is maintained, replaced, and removed commensurate with risk
+End state
 
+- [ ] Software is saved in a central repository
+    - [ ] New versions are downloaded programmatically
+        - [ ] Frequency is based on patch notification
+        - [ ] Frequency is based on update timeline
+    - [ ] Current versions are programmatically rotated
+        - [ ] Current release (shortcut to N-0)
+        - [ ] N-0 release
+        - [ ] N-1 release
+        - [ ] N-2 release
+        - [ ] LTS release (points to LTS-0)
+        - [ ] LTS-0 release
+        - [ ] LTS-1 release
+    - [ ] Old versions are programmatically removed
+        - [ ] EoS date
+        - [ ] Versions past N-2
+        - [ ] Versions past LTS-1
+        - [ ] Exclusion for approved exceptions
+            - [ ] Alternatively, use separate tracking repo
 - [ ] Folder Structure
+    - [ ] Vendor
+        - [ ] Application
+            - [ ] Release Channel
+                - [ ] Version
+                    - [ ] Installer
 - [ ] Metadata
+    <!-- Some metadata may require manual intervention  -->
+    - [ ] Installer download link
+    - [ ] Versioning API
+    - [ ] Patch notes mailing list/API
+    - [ ] Support link
+    - [ ] Privacy practices link
+    - [ ] Version check date
+    - [ ] Latest version
+    - [ ] Sandbox score
+        - [ ] If malicious, encrypt archive "infected" and either escalate to infosec or delete
+        - [ ] If failure, mark as incompatible and skip release
+    - [ ] Install switches
+    - [ ] Installer hash
+- [ ] Installer handling
+    - [ ] Validate hash
+        - [ ] sha256
+        - [ ] sha1
+    - [ ] Submit to sandbox
+        - [ ] Detected malware
+        - [ ] App id
+        - [ ] Files written
+        - [ ] Registry changes
+    - [ ] Add to application control lists
+    - [ ] Package for deployment
+        - [ ] SCCM
+        - [ ] Intune
+        - [ ] VM templates
+- [ ] Software Request/Review ticket workflow
+    - [ ] Requester attributes
+        - [ ] User id
+        - [ ] Department
+        - [ ] Division/Team
+        - [ ] Device id
+        - [ ] Group id
+    - [ ] New software
+        - [ ] Vendor
+        - [ ] Application name
+        - [ ] Supported business function
+        - [ ] Source download link
+            - [ ] Validate reputation of domain
+            - [ ] Validate reputation of hosted IP
+    - [ ] On approval, route ticket for assignment
+    - [ ] On rejection, close ticket and notify requestor
 - [ ] Get-Installer
 - [ ] Populate metadata
 - [ ] Validate install args in sandbox
 - [ ] Check for application log failure
 - [ ] On failure, raise INC, stop. Else, continue.
 - [ ] Package to Intune
+- [ ] Add to application control
+    - [ ] Windows
+        - [ ] AppLocker
+        - [ ] Windows Defender Application Control
+    - [ ] Linux
+        - [ ] SELinux
+        - [ ] AppArmor
+- [ ] Exclusion for EDR
